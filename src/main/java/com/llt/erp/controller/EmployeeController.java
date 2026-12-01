@@ -4,7 +4,9 @@ import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.BindException;
 import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -16,6 +18,7 @@ import com.llt.erp.model.dto.EmployeeRequestDto;
 import com.llt.erp.model.dto.EmployeeResponseDto;
 import com.llt.erp.service.EmployeeService;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 @RestController
@@ -26,7 +29,7 @@ public class EmployeeController {
     private final EmployeeService employeeService;
 
     @PostMapping
-    public ResponseEntity<EmployeeResponseDto> create(@RequestBody EmployeeRequestDto requestDto) {
+    public ResponseEntity<EmployeeResponseDto> create(@Valid @RequestBody EmployeeRequestDto requestDto) {
         EmployeeResponseDto created = employeeService.createEmployee(requestDto);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
@@ -46,4 +49,6 @@ public class EmployeeController {
         employeeService.deleteEmplyee(id);
         return ResponseEntity.noContent().build();
     }
+
+   
 }
