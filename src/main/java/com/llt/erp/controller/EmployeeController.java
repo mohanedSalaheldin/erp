@@ -20,10 +20,12 @@ import com.llt.erp.service.EmployeeService;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
 @RestController
 @RequestMapping("/api/employees")
 @RequiredArgsConstructor
+@Slf4j
 public class EmployeeController {
 
     private final EmployeeService employeeService;
@@ -31,6 +33,7 @@ public class EmployeeController {
     @PostMapping
     public ResponseEntity<EmployeeResponseDto> create(@Valid @RequestBody EmployeeRequestDto requestDto) {
         EmployeeResponseDto created = employeeService.createEmployee(requestDto);
+        log.info("user created: {}" , created.toString());
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
@@ -50,5 +53,4 @@ public class EmployeeController {
         return ResponseEntity.noContent().build();
     }
 
-   
 }
